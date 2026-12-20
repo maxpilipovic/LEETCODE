@@ -1,21 +1,32 @@
 class Solution {
 public:
-    long long subArrayRanges(vector<int>& nums) {
-        int64_t res = 0;
+    long long subArrayRanges(vector<int>& nums) 
+    {  
+        long long res = 0;
+        for (int i{}; i < nums.size(); i++)
+        {
+            int intMin = nums[i];
+            int intMax = nums[i];
 
-for (int i = 0; i < nums.size(); ++i)
-{
-    int minVal = nums[i];
-    int maxVal = nums[i];
-    for (int j = i; j < nums.size(); ++j)
-    {   
-        minVal= std::min(minVal, nums[j]);
-        maxVal = std::max(maxVal, nums[j]);
-        
-        
-        res += (maxVal - minVal);
+            for (int j = i; j < nums.size(); j++)
+            {
+
+                if (i == j)
+                {
+                    continue;
+                }
+
+                //Find min's and max's
+                intMin = min(intMin, nums[j]);
+                intMax = max(intMax, nums[j]);
+
+                res += (intMax - intMin);
+            }
+        }
+
+        return res;
     }
-}
-return res; // TODO: check return type
-    }
+
+private:
+
 };
