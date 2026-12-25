@@ -2,39 +2,42 @@ class Solution {
 public:
     vector<int> productExceptSelf(vector<int>& nums) 
     {
-        vector<int> res(nums.size(), 1);
+        int n = nums.size();
 
-        int left = 1;
+        int prefixSum = 0;
+        int suffixSum = 0;
+
+        vector<int> prefixVec(n, 1);
+        prefixVec[0] = nums[0];
+
+        vector<int> suffixVec(n, 1);
+        suffixVec[n - 1] = nums[n - 1]; 
+
+        //Prefix
+        for (int i = 1; i < nums.size(); i++)
+        {
+            prefixVec[i] = prefixVec[i - 1] * nums[i];
+        }
+
+        //Suffix
+        for (int i = n - 2; i >= 0; i--)
+        {
+            suffixVec[i] = suffixVec[i + 1] * nums[i];
+        }
+
+        //Res
+        vector<int> res;
 
         for (int i{}; i < nums.size(); i++)
         {
-            res[i] = left;
-            left *= nums[i];
+            //Handles the ends the ternary
+            int left  = (i > 0) ? prefixVec[i - 1] : 1;
+            int right = (i < n - 1) ? suffixVec[i + 1] : 1;
+            
+            res.push_back(left * right);
         }
 
-        printVector(res);
-
-        int right = 1;
-
-        for (int i = nums.size() - 1; i >= 0; i--)
-        {
-            res[i] *= right;
-            right *= nums[i];
-        }
-
-        printVector(res);
-        
         return res;
-    }
-
-    void printVector(const vector<int>& v) 
-    {
-        cout << "[";
-        for (size_t i = 0; i < v.size(); ++i) {
-            cout << v[i];
-            if (i + 1 < v.size()) cout << ", ";
-        }
-        cout << "]" << endl;
     }
 
 private:
